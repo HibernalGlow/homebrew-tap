@@ -37,7 +37,7 @@
     <text x="418" y="132" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#fcd34d">启动前必须重签名 &#183; re-sign before first launch</text>
     <text x="418" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#e2e8f0">codesign --force --deep --sign - &lt;app&gt;</text>
     <text x="418" y="178" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" fill="#a8b3c4">两种成因、同一条修复：声明有密封资源却没有 _CodeSignature；封套在但资源名 NFC / NFD 不一致。</text>
-    <text x="418" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b9ab1">micyou &#183; splayer-next &#183; lume-app &#183; nigate &#183; folia &#183; maaend</text>
+    <text x="418" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b9ab1">micyou &#183; splayer-next &#183; lume-app &#183; folia &#183; maaend</text>
   </g>
 
   <!-- ===================== disposition B ===================== -->
@@ -50,7 +50,7 @@
     <text x="418" y="262" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="16" font-weight="700" fill="#c4b5fd">首启要清 quarantine &#183; clear quarantine on first launch</text>
     <text x="418" y="286" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" fill="#a8b3c4">ad-hoc 或自签证书、未公证，但签名自洽 &#8212; 包没有损坏，所以不进自动修复列表。</text>
     <text x="418" y="308" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b9ab1">reinplayer &#183; jhentai &#183; jhentaix &#183; arcthumb &#183; rawviewer</text>
-    <text x="418" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b9ab1">my-window-pip &#183; status-trio &#183; clamless &#183; hibernal</text>
+    <text x="418" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#8b9ab1">my-window-pip &#183; status-trio &#183; clamless &#183; hibernal &#183; nigate</text>
   </g>
 
   <!-- ===================== disposition C ===================== -->

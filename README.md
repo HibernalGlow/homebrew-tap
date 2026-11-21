@@ -85,11 +85,13 @@ brew uninstall --cask --zap splayer-next
 | Cask | 版本 | 处置 | 架构 · macOS | 上游 | 说明 |
 | --- | --- | :-: | --- | --- | --- |
 | [`arcthumb`](#arcthumb) | 0.12.0 | **B** | arm64 / intel 双包 · `:macos` | [HibernalGlow/ArcThumbX](https://github.com/HibernalGlow/ArcThumbX) | 压缩包 / 电子书封面的 Quick Look 缩略图扩展（Rust + Slint），同一个二进制兼作 CLI（`arcthumb --get` / `--regenerate`）。**光装不生效**，还要用 `pluginkit` 注册并启用 |
+| [`booruflow`](#booruflow) | 0.13.2+42 | **B** | arm64 / intel 双包 · `:monterey` | [normalllll/BooruFlow](https://github.com/normalllll/BooruFlow) | 跨平台 Booru 客户端与图像下载器（Flutter + Rust）。沙箱应用，ad-hoc 签名首启需清 quarantine，下载的图片保留在用户目录不进 `zap` |
 | [`clamless`](#clamless) | 0.1.10 | **B** | 仅 arm64 · `:tahoe` | [TCXM/clamless](https://github.com/TCXM/clamless) | 不盖 lid 就断开 MacBook 内置屏（菜单栏原生 Swift），走 SkyLight / IOMobileFramebuffer 私有 API。上游声明 13+，产物实测 `minos 26.0` —— 这份按真值写，代价是 `brew audit` 的 min_os 那条必然红 |
 | [`clipp`](#clipp) | 1.5.0.160 | **C** | 仅 arm64 · `:sonoma` | [martona/clipp](https://github.com/martona/clipp) | 局域网 P2P 剪贴板同步（文本 / 图片），同一个二进制兼作 `clipp copy` / `paste` CLI。上游自己有 tap（`martona/tap`），本 tap 这份补了 `quit` 和寄存器快照的 `zap` 路径 |
 | [`ferail`](#ferail) | 0.7.8 | **C** | 仅 arm64 · `:macos` | [jonx/Ferail](https://github.com/jonx/Ferail) | Rust + GPUI 写的原生文件管理器（面向重度用户）。Developer ID + 公证 + hardened runtime 齐；更新器只把 DMG 下到 `~/Downloads`、从不换 bundle → **不设** `auto_updates` |
 | [`folia`](#folia) | 0.7.8 | **A** | arm64 / intel 双包 · `:monterey` | [chthollyphile/folia-major](https://github.com/chthollyphile/folia-major) | 本地 / Navidrome 音乐播放器，主打歌词动画（Electron）。**应用内那个「自动更新」别开** |
 | [`hibernal`](#hibernal) | 2.0.0 | **B** | universal · `:ventura` | [HibernalGlow/hibernal](https://github.com/HibernalGlow/hibernal) | 从菜单栏或全局快捷键一键触发深度休眠。首次休眠要一次管理员密码装 root helper；`--zap` 会连那个 helper 一起清 |
+| [`kanso`](#kanso) | 0.10.6 | **C** | 仅 arm64 · `:ventura` | [iamngoni/kanso](https://github.com/iamngoni/kanso) | 本地优先的 Markdown 笔记应用（Rust + GPUI），wiki 链接 / 反向链接、端到端加密同步、内置本地 API 与 MCP。Developer ID + 公证齐，自带原地更新器；`kanso` 主程序同时就是 CLI，**整个笔记库目录刻意不进 `zap`** |
 | [`lume-app`](#lume-app) | 1.2.0 | **A** | universal · `:macos` | [hugomyb/Lume](https://github.com/hugomyb/Lume) | 轻量虚拟机管理器（macOS / Linux 客户机）。用户的 VM 镜像刻意**不进** `zap` |
 | [`maaend`](#maaend) | 2.30.1 | **A** | arm64 / intel 双包 · `:ventura` | [MaaEnd/MaaEnd](https://github.com/MaaEnd/MaaEnd) | 「明日方舟：终末地」视觉 AI 自动化助手（Tauri + MaaFramework）。**上游产物连自己的资源封套都对不上**（模板图文件名 NFC / NFD 不一致）；数据落在框架共享的 `Application Support/MXU/`，`zap` 只能按文件名挑 |
 | [`mectrics`](#mectrics) | 1.8.0 | **C** | universal · `:sequoia` | [farukkamcici/mectrics](https://github.com/farukkamcici/mectrics) | 菜单栏系统监控（CPU / 内存 / 网络 / 磁盘 / GPU / 温度 / 风扇），带一个独立的只读 CLI。本仓第一个「签名、公证、Sparkle 三样都齐」的 cask |
@@ -97,13 +99,18 @@ brew uninstall --cask --zap splayer-next
 | [`micyou`](#micyou) | 2.0.3 | **A** | 仅 arm64 · `:macos` | [LanRhyme/MicYou](https://github.com/LanRhyme/MicYou) | 把安卓设备变成电脑麦克风（Tauri 2），另带 `micyou-cli` / `micyou-tui`；还需要一个虚拟音频设备 |
 | [`my-window-pip`](#my-window-pip) | 0.1.7 | **B** | universal · `:sonoma` | [ljzxzxl/my-window-pip](https://github.com/ljzxzxl/my-window-pip) | 任意窗口 / 屏幕区域画中画置顶浮窗（ScreenCaptureKit，CPU 近零），必需「屏幕录制」权限。自签证书、未经 Apple 公证 |
 | [`netcatty`](#netcatty) | 1.1.83 | **C** | arm64 / intel 双包 · `:monterey` | [binaricat/Netcatty](https://github.com/binaricat/Netcatty) | SSH / SFTP / 终端工作台，支持分屏与 Telnet / Mosh。签名与公证正常，装完即用 |
-| [`nigate`](#nigate) | 1.4.5 | **A** | arm64 / intel 双包 · `:macos` | [hoochanlon/Free-NTFS-for-Mac](https://github.com/hoochanlon/Free-NTFS-for-Mac) | NTFS 读写挂载管理器（Electron）。它的「一键装依赖」会用管理员权限从 CDN 拉脚本装 / **删 macFUSE**，动手前先读注意事项 |
+| [`nigate`](#nigate) | 1.6.4 | **B** | 仅 arm64 · `:sonoma` | [hoochanlon/Free-NTFS-for-Mac](https://github.com/hoochanlon/Free-NTFS-for-Mac) | NTFS 读写挂载管理器（Swift 重写版）。签名已自洽、首启只需清 quarantine；「一键装依赖」仍会用管理员权限装 macFUSE / ntfs-3g，且**默认把 sudo 密码存进钥匙串**，动手前先读注意事项 |
 | [`opennow`](#opennow) | 1.0.1 | **C** | 仅 arm64 · `:ventura` | [OpenCloudGaming/OpenNOW](https://github.com/OpenCloudGaming/OpenNOW) | 开源 GeForce NOW 客户端（Qt 6 + 自研 Rust 串流核心）。Developer ID + 公证 + hardened runtime 三样齐；带自己的原地更新器 → 设了 `auto_updates` |
 | [`pelmet`](#pelmet) | 0.8.1 | **C** | 仅 arm64 · `:ventura` | [ismatBabirli/pelmet](https://github.com/ismatBabirli/pelmet) | 菜单栏整理器，把被刘海吞掉的图标收进 Shelf。上游自己有 tap（`ismatBabirli/pelmet`），收我们这份的意义是那几处实测差异 |
+| [`pilinara`](#pilinara) | 2.2.0+6231 | **B** | universal · `:monterey` | [Starfallan/PiliNara](https://github.com/Starfallan/PiliNara) | 基于 PiliPlus 魔改的 B 站第三方客户端（Flutter + FlutterMPV），全平台发版，这里收 universal DMG。上游 tag 不规则（`.1` / `-Mydeimos` 后缀），版本跟资产名走、livecheck 从 GitHub API 的 macOS 资产名提取。沙箱应用，bundle id 还是 Flutter 占位 `com.example.pilinara`；ad-hoc 签名首启需清 quarantine，离线视频刻意不进 `zap` |
+| [`pipixiv`](#pipixiv) | 2.6.1 | **B** | 仅 arm64 · `:monterey` | [darriousliu/PiPixiv](https://github.com/darriousliu/PiPixiv) | Compose Multiplatform 写的第三方 Pixiv 客户端，支持国内直连，全平台发版，这里收 arm64 DMG。ad-hoc 签名、无 Developer ID、未公证，首启前清 quarantine；设置与数据库都在 `~/Library/Application Support/PiPixiv` |
+| [`pixelgram`](#pixelgram) | 0.54.2 | **B** | 仅 arm64 · `:macos` | [JettaXP/pixelGram](https://github.com/JettaXP/pixelGram) | Kotlin + Compose Multiplatform 写的 Telegram 桌面客户端（TDLib / TDLight），Material 3 Expressive。上游声明仅 Apple Silicon；ad-hoc 签名，首启前清 quarantine；更新器只把 DMG 给你手动拖入 Applications，不设 `auto_updates` |
+| [`quiet-md`](#quiet-md) | 0.1.10 | **C** | arm64 / intel 双包 · `:ventura` | [s1dashu/quiet-md](https://github.com/s1dashu/quiet-md) | 本地优先的原生笔记 / 富文本编辑器（Rust + GPUI，Feishu DocxXML）。Developer ID + 公证齐，自带 minisign 验签的原地更新器；**ZIP 里混了 `._*` AppleDouble**，只有走 `ditto` 解压签名才自洽；笔记库整个 `~/Documents/Quiet.md` 刻意不进 `zap` |
 | [`rawviewer`](#rawviewer) | 0.1.1 | **B** | universal · `:monterey` | [stmtc233/RawViewer](https://github.com/stmtc233/RawViewer) | RAW 照片浏览器（Flutter + LibRaw）。沙箱应用且 bundle id 还是 Flutter 占位 `com.example.rawviewer` |
 | [`reinplayer`](#reinplayer) | 1.1.0 | **B** | universal · `:macos` | [Ahurein/rein_player](https://github.com/Ahurein/rein_player) | 跨平台影音播放器（Flutter + mpv / media_kit）。上游 ad-hoc 签名，bundle id 仍是占位 `com.example.reinPlayer` |
 | [`splayer-next`](#splayer-next) | 1.1.0 | **A** | arm64 / intel 双包 · `:monterey` | [SPlayer-Dev/SPlayer-Next](https://github.com/SPlayer-Dev/SPlayer-Next) | 跨平台桌面音乐播放器（Electron + Rust） |
 | [`status-trio`](#status-trio) | 1.3.1 | **B** | universal · `:sequoia` | [lingyired/status-trio](https://github.com/lingyired/status-trio) | 把 Wi-Fi / 电池 / 音量合成一个菜单栏（或程序坞）图标的原生 Swift 应用。本 tap 第一个设 `auto_updates` 的 cask |
+| [`tomato`](#tomato) | 2.0.1 | **B** | 仅 arm64 · `:macos` | [nsh07/Tomato](https://github.com/nsh07/Tomato) | 极简数据向番茄钟（Compose Multiplatform），带工作 / 学习时长统计。上游只发 arm64 DMG；ad-hoc 签名，首启前清 quarantine |
 | [`ztools`](#ztools) | 3.2.0 | **C** | arm64 / intel 双包 · `:monterey` | [ZToolsCenter/ZTools](https://github.com/ZToolsCenter/ZTools) | 应用启动器 + 插件平台（类 uTools，Electron 41）。全局快捷键要单独授「辅助功能」权限；数据目录被重定向到 `~/.ztools` |
 
 ### 字体类 cask
@@ -127,9 +134,9 @@ brew uninstall --cask --zap splayer-next
 
 | 处置 | 判据 | 要做什么 | 收录 |
 | :-: | --- | --- | --- |
-| **A** | `codesign --verify --deep --strict` **退非 0** | **启动前**重签名 + 清 quarantine，见[已知上游问题](#签名不一致时要先重签名) | `micyou` `splayer-next` `lume-app` `nigate` `folia` `maaend` |
-| **B** | 上一条退 0，但 `spctl -a -vvv` 里**没有** `source=Notarized Developer ID` | 首启清 quarantine，或右键 → 打开一次 | `reinplayer` `arcthumb` `rawviewer` `my-window-pip` `status-trio` `clamless` `hibernal` |
-| **C** | 上一条退 0，且出现 `source=Notarized Developer ID` | 什么都不用做 | `netcatty` `ztools` `clipp` `pelmet` `mectrics` `opennow` `ferail` |
+| **A** | `codesign --verify --deep --strict` **退非 0** | **启动前**重签名 + 清 quarantine，见[已知上游问题](#签名不一致时要先重签名) | `micyou` `splayer-next` `lume-app` `folia` `maaend` |
+| **B** | 上一条退 0，但 `spctl -a -vvv` 里**没有** `source=Notarized Developer ID` | 首启清 quarantine，或右键 → 打开一次 | `reinplayer` `arcthumb` `rawviewer` `my-window-pip` `status-trio` `clamless` `hibernal` `nigate` `tomato` `pixelgram` `pilinara` `pipixiv` `booruflow` |
+| **C** | 上一条退 0，且出现 `source=Notarized Developer ID` | 什么都不用做 | `netcatty` `ztools` `clipp` `pelmet` `mectrics` `opennow` `ferail` `kanso` `quiet-md` |
 | — | 尚未按这两个命令复核 | 见该 cask 那条注意事项 | `menu-bar-dock` |
 
 > [!WARNING]
@@ -144,6 +151,8 @@ A 与 B 的区别只在于「能不能启动」：A 的包体与签名声明自�
 ├── Casks/
 │   ├── a/
 │   │   └── arcthumb.rb
+│   ├── b/
+│   │   └── booruflow.rb
 │   ├── c/
 │   │   ├── clamless.rb
 │   │   └── clipp.rb
@@ -153,6 +162,8 @@ A 与 B 的区别只在于「能不能启动」：A 的包体与签名声明自�
 │   │   └── font-lxgw-wenkai-*.rb   # 4 个字体变体各一个 cask
 │   ├── h/
 │   │   └── hibernal.rb
+│   ├── k/
+│   │   └── kanso.rb
 │   ├── l/
 │   │   └── lume-app.rb
 │   ├── m/
@@ -167,13 +178,20 @@ A 与 B 的区别只在于「能不能启动」：A 的包体与签名声明自�
 │   ├── o/
 │   │   └── opennow.rb
 │   ├── p/
-│   │   └── pelmet.rb
+│   │   ├── pelmet.rb
+│   │   ├── pilinara.rb
+│   │   ├── pipixiv.rb
+│   │   └── pixelgram.rb
+│   ├── q/
+│   │   └── quiet-md.rb
 │   ├── r/
 │   │   ├── rawviewer.rb
 │   │   └── reinplayer.rb
 │   ├── s/
 │   │   ├── splayer-next.rb
 │   │   └── status-trio.rb
+│   ├── t/
+│   │   └── tomato.rb
 │   └── z/
 │       └── ztools.rb           # 按 token 首字母分子目录（对齐 homebrew/cask 布局）
 ├── Formula/                    # 目前为空，保留占位
@@ -215,7 +233,7 @@ $EDITOR Casks/<首字母>/<name>.rb
 - 顺序遵循 Cask Style Guide：`arch` → `version` → `sha256` → `url` → `name` → `desc` → `homepage` → `livecheck` → `depends_on` → `app` → `zap`
 - 上游产物有架构区分时，用 `arch arm: "arm64", intel: "x64"` 重定义 `arch`，再在 URL 里插值，避免写 `on_arm` / `on_intel` 两份
 - 上游只发**单一架构**时，直接 `depends_on arch: :arm64`（或 `:x86_64`），URL 里写死该架构即可
-- `depends_on macos:` **别照抄 `Info.plist` 的 `LSMinimumSystemVersion`** —— Tauri / Electron 常统一写 `10.13`，不代表真实下限。以二进制为准：`otool -l <exe> | grep -A5 LC_BUILD_VERSION` 里的 `minos`（例：MicYou 的 plist 写 10.13，实际 `minos 11.0`）。但**低于 Homebrew 自身支持下限的版本号写了也白写**：`depends_on macos: :catalina` / `:big_sur` 会被 `Homebrew/OSDependsOn` 判 redundant minimum、`brew style` 直接红，这种就改写成 `depends_on :macos`（`micyou` / / `nigate` 都是这样；别为了凑一个版本号去写更低的系统支持）
+- `depends_on macos:` **别照抄 `Info.plist` 的 `LSMinimumSystemVersion`** —— Tauri / Electron 常统一写 `10.13`，不代表真实下限。以二进制为准：`otool -l <exe> | grep -A5 LC_BUILD_VERSION` 里的 `minos`（例：MicYou 的 plist 写 10.13，实际 `minos 11.0`）。但**低于 Homebrew 自身支持下限的版本号写了也白写**：`depends_on macos: :catalina` / `:big_sur` 会被 `Homebrew/OSDependsOn` 判 redundant minimum、`brew style` 直接红，这种就改写成 `depends_on :macos`（`micyou` 是这样；`nigate` 1.4.5 也是，但 1.6.4 起二进制 `minos 14.0`，已改回 `depends_on macos: :sonoma`；别为了凑一个版本号去写更低的系统支持）
 - `desc` 不重复包名、结尾不加句号、不超过 80 字符，**也不要出现平台名**（写了 `macOS` 会被 `Cask/Desc` 判 `Description shouldn't contain the platform`）
 - **不要写 `verified:`** —— Homebrew 已废弃该参数，写了会持续报 deprecation 警告
 - **签名判定按[上面那两个命令](#签名与公证的三类处置)走，别只看 `spctl -a`**：本机 Gatekeeper 评估是关着的（`spctl --status` → `assessments disabled`），任何包都回 `accepted`。要读 `codesign -dvvv` 的 `Authority` / `TeamIdentifier`，并在 `spctl -a -vvv` 里确认出现 `source=Notarized Developer ID`。分四类：签名自洽 + 公证（处置 C）、自洽但没有 Developer ID（ad-hoc 或自签证书，quarantine + 无 Developer ID → 首启被拦，给清 quarantine 的 Caveats，处置 B）、声明有资源却没有 `_CodeSignature`（判「已损坏」，必须重签，处置 A）、以及**封套在但内容对不上**（`maaend`：`_CodeSignature` 齐、可 `--verify --deep --strict` 照样红，成因见[下文](#maaend-的另一种封套成因)）。后两类的判定门是同一条命令，所以修复手段也一样；第一类与第三类的区别只在于「能不能启动」在这台机器上验不出来，别拿本机的成功当公证过的结论
@@ -429,13 +447,13 @@ end
 
 ### 签名不一致时要先重签名
 
-`micyou` / `splayer-next` / `lume-app` / `nigate` / `folia` 带的是**同一类上游打包缺陷**：可执行文件是链接期 ad-hoc 签名（`codesign -dv` 显示 `Signature=adhoc` + `flags=0x2(adhoc,linker-signed)`；`nigate` 是同一件事，只是多了 hardened runtime 位 `0x20002`），签名声明了「有密封资源」，但 `.app` 包体从未生成 `Contents/_CodeSignature`。macOS 读到这个自相矛盾就判定为损坏：
+`micyou` / `splayer-next` / `lume-app` / `folia` 带的是**同一类上游打包缺陷**：可执行文件是链接期 ad-hoc 签名（`codesign -dv` 显示 `Signature=adhoc` + `flags=0x2(adhoc,linker-signed)`），签名声明了「有密封资源」，但 `.app` 包体从未生成 `Contents/_CodeSignature`。macOS 读到这个自相矛盾就判定为损坏：
 
 ```text
 "SPlayer-Next.app" is damaged and can't be opened.
 ```
 
-`codesign -v` 的原文是 `code has no resources but signature indicates they must be present`。
+`codesign -v` 的原文是 `code has no resources but signature indicates they must be present`。`nigate` 1.4.5 原属这一族（还多一个 hardened runtime 位 `0x20002`），但 1.6.4 换成原生 Swift 后包里已有 `Contents/_CodeSignature`、`--verify --deep --strict` 退 0，改归[处置 B](#签名与公证的三类处置)：只剩清 quarantine，不要再重签名。
 
 修复（**首次启动前**执行；把路径换成对应应用）：
 
@@ -477,7 +495,6 @@ done
   <string>/Applications/SPlayer-Next.app</string>
   <string>/Applications/MicYou.app</string>
   <string>/Applications/Lume.app</string>
-  <string>/Applications/Nigate.app</string>
   <string>/Applications/Folia.app</string>
 </array>
 <key>StartInterval</key><integer>21600</integer>
@@ -527,6 +544,22 @@ codesign --verify --deep --strict /Applications/MaaEnd.app
 
 数据面与校验：扩展是沙箱的，设置**只写一个文件** —— `~/Library/Containers/com.citrussoda.ArcThumb.thumbnail/Data/Library/Application Support/ArcThumb/settings`，上游明确说不用 `UserDefaults`（非沙箱的 helper 写不进沙箱的偏好域），实测 `~/Library/Preferences/com.citrussoda.ArcThumb.plist` 与 `~/Library/Application Support/ArcThumb` 都不存在，所以 `zap` 就容器那一条，和上游 uninstall 里的 `rm -rf` 完全一致。两个架构各做了**三重对照**：上游随包发的 `.sha256` + GitHub asset digest + 本地 `shasum` 全等，且分别挂包核对内层 Mach-O 是 arm64 / x86_64 thin、两片 `minos` 都是 11.0 并与 `LSMinimumSystemVersion` 一致 —— 11.0 恰好等于 Homebrew 自己的支持下限，于是 `depends_on macos: :big_sur` 会被判 redundant、`audit_min_os` 也提前返回，这里就写 `depends_on :macos`。签名是 ad-hoc 但自洽（app 与 appex 的 `--verify --deep --strict` 都退 0），属清 quarantine 那一类，不进 LaunchAgent 列表。`homepage` 暂用仓库地址：产品页 `https://citrussoda.com/en/arcthumb` 从本机 TLS 直接 `SSL_ERROR_SYSCALL`，`brew audit --online` 会因为不可达失败；等接入 Developer ID + 公证（仓库有 `MACOS_SIGN_IDENTITY` 这个开关，没设）之后可以换回去。
 
+#### booruflow
+
+跨平台 Booru 客户端与批量图片下载器（Flutter + Rust）。
+
+产物与架构：发布产物分为 `macos-arm64-nosigned.zip` 与 `macos-x86_64-nosigned.zip` 两套，通过 `arch arm: "arm64", intel: "x86_64"` 双包分流。两份产物解压后的 `BooruFlow.app` 均为对应架构的 64 位 Mach-O thin 二进制，`LC_BUILD_VERSION minos` 与 `Info.plist` 的 `LSMinimumSystemVersion` 均为 `12.0`（SDK 26.5），因此明确声明 `depends_on macos: :monterey`。
+
+版本号与 livecheck：上游 Release tag 格式为 `v0.13.2+42`（语义化版本 + 构建号），产物 URL 必须带完整 tag 才能唯一定位。`version` 采用带构建号的 `"0.13.2+42"`；`livecheck` 搭配 `regex(/^v?(\d+(?:\.\d+)+\+\d+)$/i)` 与 `strategy :github_latest`，实测能精确匹配完整版本，并在把版本降为 `0.13.1+41` 时正确识别出升级。
+
+签名与公证（处置 B）：产物内置 `Contents/_CodeSignature/CodeResources`，`codesign --verify --deep --strict` 退 0，签名自洽；但为 ad-hoc 签名（`Signature=adhoc`、`TeamIdentifier=not set`），无 Developer ID 与公证票，因此属于处置 B 类。首次通过 Homebrew 安装携带 quarantine 标记时会被 Gatekeeper 拦截，在 Caveats 中提供 `xattr -dr com.apple.quarantine "#{appdir}/BooruFlow.app"` 解除隔离，无需重新签名。
+
+沙箱与数据留存：二进制带有 `com.apple.security.app-sandbox` 声明，一切数据落入 `~/Library/Containers/io.github.normalllll.booruflow/Data/`。需要特别注意：容器根目录下的 `Downloads`、`Pictures`、`Desktop`、`Documents` 等子目录均为指向真实用户家目录的软链接，**绝不可直接整容器删除**（否则 `--zap` 会破坏用户真实下载文件）。经实机启动并正常退出验证：
+- `Application Support/io.github.normalllll.booruflow/` 下存放 Hive 键值数据库（`settings.hive`、`booru_credentials.hive`、`discovery_tags.hive`）以及 `downloads.db` 下载数据库；
+- `Caches/` 下生成 `flutter_engine` 着色器缓存与 `io.github.normalllll.booruflow`（含下载缓存 `booruflow_downloads`）；
+- 宿主 `~/Library/Application Scripts/io.github.normalllll.booruflow` 为系统沙箱自动生成的脚本占位目录。
+上述可再生路径一并计入 `zap trash`；而用户通过应用下载保存至磁盘的图片文件保持在用户目录内，不予删除。
+
 #### clamless
 
 本仓第一个「真值与 CI 只能选一个」的 cask。`Info.plist` 的 `LSMinimumSystemVersion` 和上游 README 都写 13.0，但 `vtool -show-build` 对 `ClamlessMenu` 与包内 helper `clamless-display` 都给 `minos 26.0`（SDK 26.5）—— 根因在 `scripts/build.sh`：`clang` / `swiftc` 都没带 `-target`，部署目标跟着 macos-26 的发布 runner 走。dyld 认的是 load command，所以 macOS 13–15 的用户装得上、跑不起。本仓「以二进制为准」那条规矩在这里指向 `:tahoe`，代价是 `brew audit --strict --online` 一定红：`cask/audit.rb` 只读 plist（有 `LSMinimumSystemVersion` 就不去看 Mach-O），拿到 `:ventura` 后与 cask 声明不等就 `add_error`，而这条 `add_error` 前面没有 `tap.audit_exception` 的入口 —— 能让它绿的写法只有照抄那个假值。**两个方向都实测过**：`depends_on macos: :tahoe` 时 `brew audit --strict --online clamless` 退 1、只报这一条（`Artifact defined :ventura as the minimum macOS version but the cask declared a depends_on stanza with a minimum macOS version of :tahoe`）；换成 `:ventura` 后退 0、其余 strict + online 检查一项不少全过 —— 也就是这个 cask 离 CI 绿只差那一个假值。SleepBar（2026-09-21）是同一种形状的冲突，当时选择不发；这次先落真值，min_os 这一条按已知失败对待，上游在 `build.sh` 里补上 `-target` 重新发版之后 `:ventura` 就同时是真值且绿。
@@ -561,6 +594,20 @@ codesign --verify --deep --strict /Applications/MaaEnd.app
 - **`zap` 带一个 `sudo` 脚本**去摘那个 LaunchDaemon 与 `/Library/PrivilegedHelperTools/com.hibernal.helper`。helper 是 app 第一次休眠时自己装的、不是 cask 装的，所以它属于 `zap`（opt-in）而不属于 `uninstall`：普通卸载故意留一个能用的 helper 给下次安装。`brew uninstall --cask --zap hibernal` 才会连它一起清掉，这条命令会要密码。
 
 它改的是电源管理状态（`hibernatemode`、standby、powernap、womp），并且会在睡眠前弹出外接盘 —— 这是功能本身，不是副作用，装之前该知道。
+
+#### kanso
+
+本仓第一个「主程序自己就是 CLI」的笔记应用，也是处置 C 里第一个自带原地更新器的。`codesign -dvvv` 给完整三级 `Authority`（`Developer ID Application: Ngonidzashe Mangudya (4973Y692JU)`）+ `Notarization Ticket=stapled` + `flags=0x10000(runtime)`，`codesign --verify --deep --strict` 退 0，`spctl -a -vvv` 打出 `source=Notarized Developer ID` —— 本机 `spctl --status` 是 `assessments disabled`，但这一行仍然有信息量（见 `mectrics` 那条）。上游 README 自己就写「signed with a Developer ID and notarized by Apple」，与实测一致，所以没有任何修复类 Caveats。
+
+`depends_on arch: :arm64` 不是猜的：这个 release 的 macOS 产物只有 `Kanso-<ver>-macos-arm64.dmg` 与 `.app.tar.gz` 两个，`lipo -archs` 是 arm64 thin，上游 README 明说 macOS 只发 Apple silicon。`depends_on macos: :ventura` 取自 `Info.plist` 的 `LSMinimumSystemVersion = 13.0`；二进制 `LC_BUILD_VERSION minos 11.0`（SDK 15.5）只是链接器默认下限，LaunchServices 认的是 plist 的 13.0，而 `audit_min_os` 有 plist 就直接读 plist —— 与 `ferail` / `maaend` 那种「plist 低于 `HOMEBREW_MACOS_OLDEST_ALLOWED` 就提前 return」不同，这次下限这一条是真跑过的，`brew audit --strict --online hibernalglow/tap/kanso` 退 0。
+
+`auto_updates true` 依旧按「会不会自己换 bundle」判，不是看有没有 Sparkle —— 包里没有 `Sparkle.framework`，走的是自己的签名清单：release 里带 `latest.json` + `latest.json.sig`，二进制字符串写明「The app takes an update only when `latest.json.sig` verifies against one」，Settings > Updates 有 "Download and install updates automatically"。用隔离 `HOME` 新开一次生成出来的 `config.json` 实测是 `"updates": {"autoInstall": true}`（默认开），所以设标记，Caveats 里写清自更新之后补一次 `brew upgrade --cask kanso` 对齐。
+
+`binary` 给的是 `Contents/MacOS/kanso` 本身：`kanso --help` 列出 `capture` / `import` / `mcp` / `serve` / `service` / `update` / `theme` / `icon-theme` / `plugin` / `api-key` / `sticky`，无参数时才开 GUI —— 与 `arcthumb` 同形，不需要另找 helper。同目录的 `kanso-plugin-host` 与 `kanso-pdf-worker` 是内部 helper，不暴露。真装 + `brew uninstall --cask --zap` 实测：app 落到 `/Applications/Kanso.app`、`kanso` 软链到 `$(brew --prefix)/bin/kanso`、卸载后两者都干净。
+
+`zap` 那三条是**在隔离 `HOME` 下启动 + 正常退出**之后定的，结论是「只剩一个目录、但这个目录不能删」：应用只生成 `~/Library/Application Support/Kanso`（`config.json`、`kanso.db` 及 WAL、`backups/`、`logs/`、`control.sock`、`.lock`），`Caches` / `HTTPStorages` / saved state / `Containers` 在该 HOME 下一个都没出现 —— entitlements 只有 `device.audio-input` 与 `personal-information.calendars`，不是沙箱应用，但它压根不用 UserDefaults，设置全写在数据目录的 `config.json` 里。那个目录装的是用户的**全部笔记与备份**，按 `lume-app` 那条红线刻意不进 `zap`，只在 Caveats 给手删命令。**隔离 `HOME` 有个盲区**：`~/Library/Preferences/` 由 cfprefsd 按真实用户写，不受 `$HOME` 影响，所以这种观测看不见它；本机真跑一次之后 `~/Library/Preferences/app.kanso.Kanso.plist` 确实出现（里面只有 macOS 的 `NSAutoFillHeuristicControllerEnabled = false`），于是把它列进 `zap`。`zap` 另外两条来自二进制字符串、属「按上游声明保留」：`kanso service install`（opt-in）才建 `~/Library/LaunchAgents/app.kanso.serve.plist` 与 `~/Library/Logs/Kanso/serve.log`，启停实测里没有出现。
+
+其余核对：产物名与 tag 都带版本号（`Kanso-0.10.6-macos-arm64.dmg`）；sha256 **三源全等**（上游随包发的 `SHA256SUMS` + GitHub asset `digest` + 本地 `shasum`）；`brew livecheck --cask hibernalglow/tap/kanso` 报 `0.10.6 ==> 0.10.6`。
 
 #### lume-app
 
@@ -612,9 +659,19 @@ codesign --verify --deep --strict /Applications/MaaEnd.app
 
 #### nigate
 
-属于「启动前必须重签」那一族（micyou / splayer-next / lume-app）：可执行文件是 `flags=0x20002(adhoc,linker-signed)`，签名声明有密封资源，包里却没有 `Contents/_CodeSignature`，`codesign --verify` 直接报 `code has no resources but signature indicates they must be present`。`/Applications/Nigate.app` 已经同时加进 LaunchAgent 的 `WatchPaths` 和脚本的 `DEFAULT_APPS`，`repair.sh` 对它实测有效（重签后 `--verify --deep --strict` 退 0、quarantine 清掉）。另外它的 bundle id 是 `io.hoochanlon.github`（和 reinplayer 那个占位 id 一个味道），Electron 的 profile 目录用 `package.json` 的 `free-ntfs-for-mac`（没有 `productName`）—— 注意**整套 Chromium 状态都在这个目录里**（`Cache` / `Code Cache` / `Cookies` / `Local Storage` / 它自己的 `Preferences` 都在下面），所以 `~/Library/Caches/free-ntfs-for-mac`、`~/Library/Logs/...`、`~/Library/Preferences/io.hoochanlon.github.plist`、savedState 一个都不会生成（两次启动 + 正常退出实测皆无），`zap` 因此只有两条；第二条 `Caches/free-ntfs-for-mac-updater` 是包内 `app-update.yml` 的 `updaterCacheDirName` 声明的，要等更新器真下载东西才出现，与 `ztools` 同理保留。两片 minos 也不同（arm64 `11.0`、x86_64 `10.15`，`LSMinimumSystemVersion` 写 10.15）—— 都低于 Homebrew 自己支持的下限，所以 `depends_on macos: :big_sur` 和 `:catalina` 都会被判 redundant，只能写 `depends_on :macos`。
+1.6.4 是上游把 Electron 整套换掉后的原生 Swift / SwiftUI 版，这条基本是重写。签名从处置 A 挪到**处置 B**：`codesign -dv` 仍是 `Signature=adhoc` + `flags=0x2(adhoc)`，但包里已经有 `Contents/_CodeSignature/CodeResources`，`codesign --verify --deep --strict` 直接退 0（连内嵌的 `NigateFSKitExtension.appex` 一起过）。「声明有资源却没有封套」那个矛盾没了，`repair.sh` 会对它直接 `continue`，`/Applications/Nigate.app` 因此**不再**进 LaunchAgent 的 `WatchPaths` / `DEFAULT_APPS`。首启被拦纯粹是 ad-hoc + 未公证 + Homebrew 的 quarantine，Caveats 只给 `xattr -dr com.apple.quarantine`；DMG 里那个 `提示损坏？点我.command` 做的就是 `xattr -cr`。每次升级都要重做一次。
 
-它的依赖是系统级的，这点和别的 cask 不是一回事。NTFS 读写不来自它本体，而是 macFUSE + ntfs-3g：它的「一键安装 / 卸载依赖」是在打包进来的 `node-pty` 终端里跑 jsdelivr 上的 `ninja/kunai.sh` / `ninja/ninpo.sh`（`curl | bash`），要管理员权限。两件事要注意 —— 一是 **`ninpo.sh` 会把 macFUSE 从系统里摘掉**，本机那条 SwiftBar + ntfs-3g 的路线还依赖 macFUSE，别顺手点卸载；二是 Apple Silicon 上装 macFUSE 还要进 Recovery 改安全策略。也就是说 cask 只解决「app 本体 + 重签名」，驱动那一层是它自己在跑脚本装。上游也不随包发校验文件，两个架构的 sha 只有各自下载实测这一个来源（Intel 包已确认是 x86_64 thin、同为 1.4.5）。最后：v1.4.5 发布于 2026-01-23，上游 README 让人去 `/tags` 下载，但 `releases/latest` 指的就是它，livecheck 与 autobump 不受影响。
+产物从「arm64 / intel 双 DMG」变成**单个 `Nigate-1.6.4.dmg`**：`lipo -info` 只有 arm64 thin，`minos 14.0`（`LSMinimumSystemVersion` 也写 14.0），上游 release note 明说 Intel 请留在 1.4.5，于是 `depends_on arch: :arm64` 加 `depends_on macos: :sonoma` 这回都是真值，`brew audit --strict --online` 退 0。包内 `Contents/Extensions/NigateFSKitExtension.appex` 的 `minos 15.4` 只是可选 FSKit 后端的门槛，不是 app 本体的下限。
+
+**FSKit 扩展要单独配置，但这个产物配不通。** 扩展的 `EXAppExtensionAttributes.EXExtensionPointIdentifier = com.apple.fskit.fsmodule`、module id `io.hoochanlon.github.NigateFSKitExtension`；系统侧入口是「系统设置 → 通用 → 登录项与扩展 → 文件系统扩展」，也可 `open "x-apple.systempreferences:com.apple.ExtensionsPreferences?extensionPointIdentifier=com.apple.fskit.fsmodule"` 直接跳（`DependenciesPane.swift` 里那个按钮就是这么写的）。应用自己给的验证命令是 `pluginkit -m -v -p com.apple.fskit.fsmodule -i io.hoochanlon.github.NigateFSKitExtension`，控制面判定通过后才能在「设置 → 挂载后端」选 FSKit (Native)；默认 ntfs-3g (Compatibility)，且 FSKit 挂载失败**不会静默回退**。
+
+根因写在 `macos/Scripts/build.sh` 里：`fskit.mount` / `fskit.fsmodule` 是 Apple 受限 entitlement，ad-hoc 或未获授权的签名一旦写入，`taskgated` 会在启动时 SIGKILL；只有 `DEVELOPER_ID_APPLICATION` + `FSKIT_RESTRICTED_ENTITLEMENTS=1` 那条分支才会嵌进去。发布包走 ad-hoc 分支，实测 app 无 entitlements、appex 只有 `com.apple.security.app-sandbox`、`TeamIdentifier=not set`；上游本地化文案也直说「ad-hoc 本地构建通常不会出现在系统设置的文件系统扩展列表」。本机 macOS 27.0.1 实测：`FSClient.shared.installedExtensions` 只有系统自带 4 个（exfat / msdos / ftp / DeviceFS）；`lsregister -f` 加 `pluginkit -a <appex>` 能把它注册进 pluginkit、`pluginkit -e use` 把选举改成 `+`，但 FSClient 仍不认 —— 而 `FSKitControlPlaneService.probe()` 在 FSClient 查不到时会**退回 pluginkit 证据**判 `extensionInstalled/Enabled = true`，界面于是误报「FSKit 可用」。这正是上游说的「仅在系统设置中启用扩展可能还不够」。结论：日常后端保持 ntfs-3g；要真用 FSKit 得自己拿带 FSKit 授权的 Developer ID 重签构建，cask 修不了。手动注册过的用 `pluginkit -r <appex 路径>` 撤销 —— pluginkit 注册在系统插件库，`--zap` 删不到。
+
+`zap` 五条是读 tag 源码 + 两次启动退出后复查对出来的：`SettingsStore.swift` 把设置写成 `~/Library/Application Support/Nigate/settings.json`（`load()` 里就 `createDirectory`，所以即使什么都没存目录也在），窗口尺寸落在 `~/Library/Preferences/io.hoochanlon.github.plist`，沙盒化的 FSKit 扩展由 containermanagerd 建出 `~/Library/Containers/io.hoochanlon.github.NigateFSKitExtension`；`Caches` / `HTTPStorages` / `Logs` / `savedState` 一个都没出现，所以不列。另两条是给**从 1.4.5 升上来**的机器留的：全新安装不会再生成 `~/Library/Application Support/free-ntfs-for-mac` 和 `~/Library/Caches/free-ntfs-for-mac-updater`，但 `brew upgrade` 不跑 `--zap`，这次真机从 1.4.5 升到 1.6.4 后前者还剩 1.3 MB，所以按兼容路径保留在 `zap` 里。另有**不在** `zap` 里的一条：`KeychainStore.swift` 把管理员密码存成 service = `io.hoochanlon.github` 的通用密码，而 `savePassword` 默认就是 `true`，`brew uninstall --zap` 删不掉钥匙串项，只能在 Caveats 里提醒。
+
+依赖仍是系统级的，但形态变了。1.4.5 是打包的 `node-pty` 终端跑 jsdelivr 上的 `kunai.sh` / `ninpo.sh`（`curl | bash`，`ninpo.sh` 会把 macFUSE 从系统摘掉）；1.6.4 的 `Installer.swift` 改成把脚本写进临时目录、用 `osascript` 让 **Terminal.app** 执行，内容是 `brew install --cask macfuse`（装过就 `reinstall`）、`brew tap gromgit/homebrew-fuse`、`brew install gromgit/fuse/ntfs-3g-mac`（回退 `ntfs-3g`）、`brew install fswatch`。CDN 拉脚本和「卸载依赖删 macFUSE」都没了，但仍是管理员权限 + 系统级改动：Apple Silicon 装 macFUSE 要进 Recovery 改安全策略，本机若已为别的东西装了 macFUSE / ntfs-3g，先读一遍再点。app 自己还会为挂载 / 卸载 / 修复 / 重命名 / 重置 / 格式化弹密码框（`Privilege.swift` 直接 `sudo -S`）。应用内帮助把 `sudo spctl --master-disable` 当最后手段，那是全局关 Gatekeeper，用上面的 `xattr` 就够了，别照做。
+
+行为也换了：默认后端 MacFUSE + `ntfs-3g`，macOS 15.4+ 可在设置里切 FSKit；自动读写**常开**，插盘就改挂 RW；关窗只是隐藏菜单栏 app，退出要从菜单栏图标或标题栏并确认对话框；「开机自启」走 `SMAppService`，`brew uninstall` 不会替你注销。上游仍不发校验文件，sha256 只有下载实测这一个来源（这次是单个 asset，不是两片）。v1.6.4 发布于 2026-11-14，上游 README 照样让人去 `/tags`，但 `releases/latest` 指的就是它，livecheck 与 autobump 不受影响。
 
 #### opennow
 
@@ -634,6 +691,42 @@ codesign --verify --deep --strict /Applications/MaaEnd.app
 
 > [!NOTE]
 > 一个容易看错的点：上游 README 说「不需要任何特殊权限」，那只针对隐藏 / 显示的主机制（撑宽分隔符把图标推出屏外，同 Hidden Bar / Dozer）。它**可选**的 one-click access 要辅助功能权限，本次首启就在偏好里写下了 `didPromptForAccessibility` / `awaitingOneClickGrant` —— 两句不矛盾，别据此判断它「说话不算数」。
+
+#### pilinara
+
+B 站第三方客户端 `PiliNara`（`Starfallan/PiliNara`，PiliPlus 的 fork，Flutter + FlutterMPV），同一个 tag 同时发 Android / iOS / Linux / Windows / macOS 产物，这里有的是那份 universal DMG（`lipo -archs` 实测 x86_64 + arm64 两片）。`LSMinimumSystemVersion` 与 Mach-O `minos` 都是 12.0 → `depends_on macos: :monterey`。sha256 两源全等：GitHub asset `digest` 与本地 `shasum` 都是 `7a8f4d23…`（上游不发校验文件）。bundle 里没有 Sparkle，只有 Flutter 侧的更新检查（`lib/utils/update.dart`：查 GitHub Release 后给下载按钮 / 打开浏览器，**不原地换 bundle**），按既有判据**不设** `auto_updates`。
+
+上游 tag 完全不能拿来拼 URL：`2.1.6.1` 的资产叫 `2.1.6+6077`、`2.0.9.1-Mydeimos` 的叫 `2.0.9+5404`，tag 和资产基版本号不是一回事。所以 `version` 写成资产里的 `2.2.0+6231`，URL 的 tag 段取 `version.split("+").first`，livecheck 走 `strategy :json` 打 `releases/latest`，从 macOS 资产名里正则抓 `版本号+build`。实测两头都过：`brew livecheck` 当前报等值（`2.2.0+6231 ==> 2.2.0+6231`），把 `version` 临时改成 `2.1.6+6057` 时报升级（`==> 2.2.0+6231`）。代价是上游哪天再发一个带 `.1` / 后缀的 tag，tag 段会拼错、autobump 的 PR 会 404，人工改一次即可 —— 这是「上游产物名带版本号但 tag 不带」的折中。
+
+签名是处置 B：`codesign -dvvv` 给 `Signature=adhoc` / `TeamIdentifier=not set`，但 `Contents/_CodeSignature` 齐、`codesign --verify --deep --strict` 退 0；本机 `spctl` 因 Gatekeeper 评估关着只会回 `accepted`，没有公证证据。caveats 给清 quarantine 的命令。沙箱应用（`com.apple.security.app-sandbox`），bundle id 还是 Flutter 占位 `com.example.pilinara`，数据全在容器里；「启动 + 退出」实测落地的是 `hive/`（Hive 的 settings / account / historyword / watchprogress 等）、两处 Caches 和 `Documents/.pili_logs.json`，另外 `~/Library/Application Scripts/com.example.pilinara` 也建了。`Application Support/com.example.pilinara/download` 是离线视频目录（`lib/utils/path_utils.dart:12-23` 的 `defDownloadPath`），属用户内容，**刻意不进 `zap`**，只在 Caveats 里说明。容器根也不列：`Data/` 里是指向真实桌面 / 文档 / 下载等目录的符号链接。测试副本与它产生的数据已清掉。
+
+#### pipixiv
+
+Compose Multiplatform 写的第三方 Pixiv 客户端（`darriousliu/PiPixiv`），支持国内直连，tag 与资产基版本号都规整（`v2.6.1` → `PiPixiv-v2.6.1-macos-arm64.dmg`），livecheck 用 `:github_latest` 配 `/^v?(\d+(?:\.\d+)*)$/i` 即可。产物只有 arm64 一片 → `depends_on arch: :arm64`；`Info.plist` 的 `LSMinimumSystemVersion` 是 12.0 → `depends_on macos: :monterey`（`brew audit --strict` 实测两处一致）。sha256 两源全等：GitHub asset `digest` 与本地 `shasum` 都是 `c2369b40…`。
+
+签名是处置 B：`codesign -dvvv` 给 `Signature=adhoc` / `TeamIdentifier=not set`，但 `Contents/_CodeSignature` 齐、`codesign --verify --deep --strict` 退 0；本机 `spctl` 因 Gatekeeper 评估关着只会回 `accepted`，没有公证证据。caveats 给清 quarantine 的命令。二进制里没有 Sparkle / appcast / auto-update 相关字符串，按既有判据**不设** `auto_updates`。
+
+`zap` 只有一条：实测启动 + 退出 2.6.1 后，SQLite 数据库（`databases/pixiv_db` 连 `-wal` / `-shm` / `.lck` 四个 sidecar）与 MMKV 设置 / 屏蔽列表（`mmkv/`）全部落在 `~/Library/Application Support/PiPixiv`，`Preferences` / `Caches` / `Containers` / saved state 都没出现。bundle id 是 `com.mrl.pixiv`，但数据目录用的是产品名 `PiPixiv`，别按 bundle id 猜路径；用户自己下载的图片可能在任意目录，**刻意不进 `zap`**。测试副本与它产生的数据已清掉。
+
+#### pixelgram
+
+Telegram 桌面客户端（Kotlin + Compose Multiplatform，TDLib 通过 TDLight），产物只发 `pixelGram-<ver>-macos-arm64.dmg`，上游 README 明确写「Intel Macs are not supported」，所以 `depends_on arch: :arm64`。`Info.plist` 的 `LSMinimumSystemVersion` 与主 Mach-O 的 `minos` 都是 11.0；11.0 正好是 Homebrew 自己的支持下限，写 `depends_on macos: :big_sur` 会被判 redundant，所以用 `depends_on :macos`。sha256 两源全等：上游随包发的 `SHA256SUMS-macos.txt` 与 GitHub asset `digest` 都是 `cff3a7ca…`，本地 `shasum` 也对上。
+
+签名 ad-hoc、无 Developer ID（`codesign -dvvv` 里 `Signature=adhoc` / `TeamIdentifier=not set`，`--verify --deep --strict` 退 0，`spctl -a -vvv` 无 `source=Notarized Developer ID`）→ 处置 B，caveats 给清 quarantine 的命令；上游 README 自己也写了 `xattr -dr com.apple.quarantine /Applications/pixelGram.app`。bundle 里没有 Sparkle，只有自研 `Updater` / `ApplyUpdate`：macOS 分支下载 DMG 后 **把盘挂起来、提示你手动拖进 Applications**（类里就一句 `Drag pixelGram into Applications to finish.`），不是原地替换 bundle，所以**不设** `auto_updates`。这也意味着应用内升级后 brew 的 `version` 仍是对的，不会出现 `brew outdated` 报幽灵升级。
+
+`zap` 只有一条：实测启动 + 退出 0.54.2 后，设置、TDLib 数据库 / 文件、日志和 native 库全部落在 `~/Library/Application Support/pixelgram`（`settings.properties`、`tdlib/database/db.sqlite`、`tdlib/files`、`logs`、`natives`），`Preferences` / `Caches` / `HTTPStorages` 都没出现。bundle id 是 `com.pixelgram.desktop`，但数据目录用的是产品名 `pixelgram`，别按 bundle id 猜路径。测试副本与它产生的数据已清掉。
+
+#### quiet-md
+
+本仓第一个「签名本来是好的、是 ZIP 打包方式差点把它弄坏」的 cask，也是第二例把 `auto_updates` 判据落在自研签名更新器上（与 `kanso` 同族）。两类判定都得按**装进去之后**的样子做，不能按 `unzip` 解出来的样子做：上游每个资产都带 `.sha256` 与 `.minisig`，`codesign -dvvv` 有完整三级 `Authority`（`Developer ID Application: hongxia sun (9UXM7M6CX5)`）+ `Notarization Ticket=stapled` + `flags=0x10000(runtime)`，但**用 Info-ZIP `unzip` 直接解 ZIP，`codesign --verify --deep --strict` 会退 1**，报 `a sealed resource is missing or invalid` 并列出 9 个 `file added: .../._*`。原因是打包在 macOS 上没带 `-X`，ZIP 里混进了 `._*` AppleDouble 元数据，解成实体文件就撑破了资源封套。Homebrew 不是这么解的：`cask/download.rb` 用 `merge_xattrs: true`，`UnpackStrategy::Zip` 的 macOS 分支看到 zipinfo 里有 `._` 就改走 `/usr/bin/ditto -x -k`，把元数据折回 xattr —— 真装一次实测 `/Applications/quiet.md.app` 里 `._*` 计数为 0、`--verify --deep --strict` 退 0、`spctl -a -vvv` 打出 `source=Notarized Developer ID`，两片架构各自单独验过。所以归处置 C、没有修复类 Caveats，只在 Caveats 里提醒手动解压要用 Finder / Archive Utility / `ditto`，别用命令行 `unzip`。这条也顺带说明为什么 `maaend` 那种「封套在但内容对不上」的判定门不能只看一种解包结果。
+
+`depends_on macos: :ventura` 两处独立一致：`Info.plist` 的 `LSMinimumSystemVersion` 与两片 Mach-O 的 `LC_BUILD_VERSION minos` 都是 13.0（SDK 26.5），`audit_min_os` 读 plist 拿到同一个值，`brew audit --strict --online hibernalglow/tap/quiet-md` 退 0。产物是 arm64 / x86_64 双 ZIP，用 `arch arm: "arm64", intel: "x86_64"` 插值进文件名即可，不必写 `on_arm` / `on_intel` 两份；sha256 **四源全等**（每个 ZIP 的 `.sha256` 边车 + release 的 `SHA256SUMS` + GitHub asset `digest` + 本地 `shasum`）。
+
+`auto_updates true` 依旧按「会不会自己换 bundle」判，不是看有没有 Sparkle：包里没有 Sparkle，二进制字符串里能读到 `QUIET_MD_UPDATE_URL`、`https://download.quiet.md/latest`、minisign 验证、`/usr/bin/ditto -x -k`、`quiet.md.app`、`/usr/bin/codesign --deep --verify --strict`、`.quiet.md-update-` / `.quiet.md-old-` 暂存与 `bin/sh -c` 的重启脚本；隔离 HOME 新开一次生成的 `preferences.json` 实测 `auto_update: true`（默认开），且上游明说「Move Quiet.md to the Applications folder first, then update」—— 正好是 brew 装到的位置。设标记后 Caveats 写了自更新完补 `brew upgrade --cask quiet-md` 对齐。
+
+`zap` 有两条，是**在隔离 `HOME` 下启动 + 正常退出**之后定的：应用只建 `~/Documents/Quiet.md`（笔记按 DocxXML 落成 `docs/*.xml`、`assets/`，以及 `settings.json` / `preferences.json` / `index.json` / `format.json`）与 `~/Library/Logs/quiet.md/quiet-md.log`；`Caches` / `HTTPStorages` / saved state / `Containers` 在该 HOME 下全没出现，entitlements 没开 `app-sandbox`（`NSDocumentsFolderUsageDescription` 明写笔记存在「文稿中的 Quiet.md 文件夹」）。**同样的盲区**：`~/Library/Preferences/` 归 cfprefsd 按真实用户管，隔离 `HOME` 看不见它，本机真跑一次后 `~/Library/Preferences/com.s1dashu.quietmd.plist` 确实落地（只有 macOS 的 `NSAutoFillHeuristicControllerEnabled = false`），所以连它一起列进 `zap`。`QUIET_MD_HOME` 可以整体改掉库目录（实测设了之后 log 里 `library` 直接指向该路径）。笔记库是用户内容，按 `lume-app` 那条红线**刻意不进 `zap`**，Caveats 给手删命令。
+
+其余核对：产物名与 tag 都带版本号（`quiet-md-0.1.10-macos-<arch>.zip`），`brew livecheck --cask hibernalglow/tap/quiet-md` 报 `0.1.10 ==> 0.1.10`；真装 + `brew uninstall --cask --zap` 实测 app 落到 `/Applications/quiet.md.app`、卸载干净。主程序 `quiet_md --help` 不输出任何东西、直接开 GUI，所以没有 `binary`。
 
 #### rawviewer
 
@@ -656,6 +749,14 @@ codesign --verify --deep --strict /Applications/MaaEnd.app
 本 tap 第一个写 `auto_updates true` 的 cask，判据要跟前面几条对齐清楚。前面 netcatty / ztools / clipp 都**没**设，依据是「应用不会绕过 Homebrew 把自己换掉」：它们的 `electron-updater` 都是 `autoDownload = false` + `autoInstallOnAppQuit = false`，走到最后一步是把挂载好的安装窗丢给你、由人拖进 `/Applications`，等同手动安装。Status Trio 不一样，它带的是完整 Sparkle 2（`SUFeedURL` 指向仓库里的 `appcast.xml`、`SUPublicEDKey` 有值、`SUEnableInstallerLauncherService` 开着），用户在更新窗点一下 Install Update 就是**原地替换 bundle**：那时 tap 里的 `version` 还指着旧号，`brew outdated` 会一直报一个已经装不存在的升级。所以判据是同一句 —— **会不会自己换掉 bundle** —— 只是这里的答案是「会」，于是设标记、并在 Caveats 里写清副作用：设了 `auto_updates` 之后 brew 不再提醒升级，应用自己升过一轮后要跑 `brew upgrade --cask status-trio` 把元数据对齐，或者干脆在设置里关掉更新检查。
 
 其余都按老规矩验过：两片 `minos` 都是 15.0、与 `LSMinimumSystemVersion` 一致（`depends_on macos: :sequoia`，`audit_min_os` 不会挑刺）；sha256 三重对照（上游随包发的 `.dmg.sha256` + GitHub asset digest + 本地 `shasum`）；签名 ad-hoc 但自洽（`_CodeSignature` 在、strict verify 退 0）→ 清 quarantine 那一类，不进 LaunchAgent。`zap` 两条是**启动 + 退出之后**才成立的：运行期间 `~/Library/Preferences/` 一个文件都不出现（cfprefsd 攒着），退出才落 `com.lingsmbp.StatusTrio.plist`，里面同时有应用设置和 Sparkle 的 `SUHasLaunchedBefore` —— 也就是说 **Sparkle 的偏好写在应用自己的域里**，我先前按惯例加的 `org.sparkle-project.Sparkle.plist` 是个不存在的猜测，已删。上游文档另外给了两条边界值得记：它不读也不存 Wi-Fi 密码（macOS 没有用已存密码连接的公开 API），也不为「立即充满」写 SMC 或塞特权 helper。
+
+#### tomato
+
+上游只有 arm64 一片 DMG（`tomato-v2.0.1-arm64.dmg`），没有 x86_64，于是 `depends_on arch: :arm64`、URL 写死架构。`Info.plist` 的 `LSMinimumSystemVersion` 写 10.13，但主 Mach-O 的 `minos` 是 11.0；11.0 正好是 Homebrew 自己的支持下限，写 `depends_on macos: :big_sur` 会被判 redundant，所以这里写 `depends_on :macos`。还有一处上游自相矛盾：release tag 是 `v2.0.1`，bundle 里的 `CFBundleShortVersionString` 却是 `2.0.40`；cask 的 `version` 跟 tag 走，`livecheck` 用 `strategy :github_latest` 读 tag，别改成 2.0.40。
+
+sha256 两源全等：GitHub asset 的 `digest` 与本地 `shasum -a 256` 都是 `4c2835ed…`（这个 release 没有随包发校验文件）。签名 ad-hoc、无 Developer ID（`codesign -dvvv` 里 `Signature=adhoc` / `TeamIdentifier=not set`，`--verify --deep --strict` 退 0，`spctl -a -vvv` 无 `source=Notarized Developer ID`）→ 处置 B，caveats 给清 quarantine 的命令。bundle 里没有 Sparkle / 更新器，不设 `auto_updates`。DMG 带 GPL 许可协议，Homebrew 的 `UnpackStrategy::Dmg` 会绕过，不需要额外处理。
+
+`zap` 只有一条：实测启动 + 退出 2.0.1 后只新建了 `~/Library/Application Support/org.nsh07.pomodoro`（Room 数据库 `databases/app_database*`），`Preferences` / `Caches` / `HTTPStorages` 全都没出现，所以不列推测路径。测试用的副本与它产生的数据已清掉。
 
 #### ztools
 
